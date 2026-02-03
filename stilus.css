@@ -1,0 +1,48 @@
+*{
+    box-sizing: border-box;
+}
+header,footer,main,nav,aside,article,div{
+    border:1px solid gray;
+    padding: 10px;
+}
+
+main{
+    display: flex;
+    flex-wrap: wrap; /*no-wrap = kifolyik az ablakbol, wrap = elrendezi egyenletesen a neki megadott terhez kepest */
+}
+
+header{
+    flex: 0 0 100%; /*elso 0 = nagyitas, masodik 0 = kisebbites, szazalek = szelesseg*/
+}
+
+nav{
+    flex: 0 0 100%;
+}
+
+aside{
+    flex: 1 0 40%;
+}
+
+footer{
+    flex: 0 0 100%;
+}
+
+/*divek elrendezese*/
+
+article{
+    flex:1 0 60%; /*main gyereke,azert kell*/
+
+    display: flex; /*neki a div a gyereke, azert kell*/
+    flex-wrap: wrap;
+    justify-content: space-evenly; /*a dobozok eloszlanak egyenletesen*/
+}
+article div{
+    flex: 0 0 25%;
+}
+
+@media screen and (max-width:800px){
+    article{
+        flex-direction: column;
+    }
+
+}
